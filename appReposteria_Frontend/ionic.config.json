@@ -1,0 +1,7 @@
+{
+  "name": "appReposteria",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

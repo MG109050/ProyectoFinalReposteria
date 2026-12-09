@@ -1,0 +1,3 @@
+Guarda aquí las fotos de tus postres.
+El nombre de cada foto debe ser el código del postre, por ejemplo: PO-001.jpg
+Se aceptan .jpg, .png, .jpeg y .webp. Si un postre no tiene foto, se muestra un dibujo.

@@ -1,0 +1,107 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/pedidos"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ esEdicion() ? 'Editar pedido' : 'Nuevo pedido' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="app-container">
+    @if (cargando()) {
+      <div class="app-state"><ion-spinner></ion-spinner></div>
+    } @else {
+      <form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+        <ion-item class="app-field" lines="none">
+          <ion-select
+            label="Cliente"
+            labelPlacement="stacked"
+            fill="outline"
+            placeholder="Elige un cliente"
+            okText="Aceptar"
+            cancelText="Cancelar"
+            formControlName="cliente_id"
+          >
+            @for (cliente of clientesOpciones(); track cliente.id) {
+              <ion-select-option [value]="cliente.id">{{ cliente.nombre }}</ion-select-option>
+            }
+          </ion-select>
+        </ion-item>
+        <app-field-error [control]="form.controls.cliente_id" />
+
+        <ion-item class="app-field" lines="none">
+          <ion-input label="Fecha del pedido" labelPlacement="stacked" fill="outline" type="date" formControlName="fecha_pedido"></ion-input>
+        </ion-item>
+        <app-field-error [control]="form.controls.fecha_pedido" />
+
+        <ion-item class="app-field" lines="none">
+          <ion-input label="Fecha de entrega" labelPlacement="stacked" fill="outline" type="date" formControlName="fecha_entrega"></ion-input>
+        </ion-item>
+        <app-field-error [control]="form.controls.fecha_entrega" />
+
+        @if (!esEdicion()) {
+          <div formArrayName="postres">
+            @for (renglon of form.controls.postres.controls; track renglon; let i = $index) {
+              <div [formGroupName]="i">
+                <ion-item class="app-field" lines="none">
+                  <ion-select
+                    label="Postre"
+                    labelPlacement="stacked"
+                    fill="outline"
+                    placeholder="Elige un postre"
+                    okText="Aceptar"
+                    cancelText="Cancelar"
+                    formControlName="id"
+                  >
+                    @for (postre of postresOpciones(); track postre.id) {
+                      <ion-select-option [value]="postre.id">
+                        {{ postre.nombre }} - $ {{ postre.precio }} ({{ postre.stock }} disponibles)
+                      </ion-select-option>
+                    }
+                  </ion-select>
+                </ion-item>
+                <app-field-error [control]="renglon.controls.id" />
+
+                <ion-item class="app-field" lines="none">
+                  <ion-input
+                    label="Cantidad"
+                    labelPlacement="stacked"
+                    fill="outline"
+                    type="number"
+                    min="1"
+                    step="1"
+                    formControlName="cantidad"
+                  ></ion-input>
+                </ion-item>
+                <app-field-error [control]="renglon.controls.cantidad" />
+
+                @if (form.controls.postres.length > 1) {
+                  <ion-button type="button" fill="clear" size="small" color="danger" (click)="quitarPostre(i)">
+                    Quitar este postre
+                  </ion-button>
+                }
+              </div>
+            }
+          </div>
+
+          <ion-button type="button" fill="outline" expand="block" class="ion-margin-top" (click)="agregarPostre()">
+            Agregar otro postre
+          </ion-button>
+
+          <div class="app-state">
+            <h2>Total: $ {{ total() | number: '1.2-2' }}</h2>
+          </div>
+        }
+
+        @if (errorGeneral(); as mensaje) {
+          <p class="app-form-error">{{ mensaje }}</p>
+        }
+
+        <ion-button type="submit" expand="block" class="ion-margin-top" [disabled]="guardando()">
+          {{ guardando() ? 'Guardando...' : 'Guardar' }}
+        </ion-button>
+      </form>
+    }
+  </div>
+</ion-content>

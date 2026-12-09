@@ -1,0 +1,65 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Postres</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="rep-pagina">
+    <ion-searchbar
+      class="rep-buscador"
+      placeholder="Buscar un postre"
+      [debounce]="150"
+      [value]="busqueda()"
+      (ionInput)="busqueda.set($event.detail.value ?? '')"
+    ></ion-searchbar>
+
+    <div class="rep-fila">
+      <button type="button" class="rep-filtro" [class.activo]="categoria() === ''" (click)="categoria.set('')">Todos</button>
+      @for (nombre of categorias(); track nombre) {
+        <button type="button" class="rep-filtro" [class.activo]="categoria() === nombre" (click)="categoria.set(nombre)">
+          {{ nombre }}
+        </button>
+      }
+    </div>
+
+    @if (error(); as mensaje) {
+      <div class="app-state">
+        <p>{{ mensaje }}</p>
+        <ion-button (click)="cargar()">Reintentar</ion-button>
+      </div>
+    } @else if (cargando() && items().length === 0) {
+      <div class="app-state"><ion-spinner></ion-spinner></div>
+    } @else if (filtrados().length === 0) {
+      <p class="app-state">No encontramos postres con esa búsqueda.</p>
+    }
+
+    <div class="rep-catalogo">
+        @for (postre of filtrados(); track postre.id) {
+          <article class="rep-postre" [class.agotado]="postre.stock === 0">
+            <a [routerLink]="['/postres', postre.id, 'editar']">
+              <app-postre-foto [codigo]="postre.codigo" [nombre]="postre.nombre" [categoria]="postre.categoria" />
+              <span class="rep-postre-texto">
+                <small>{{ postre.categoria }}</small>
+                <strong>{{ postre.nombre }}</strong>
+                <b>$ {{ postre.precio | number: '1.2-2' }}</b>
+                <span class="rep-stock">{{ postre.stock > 0 ? postre.stock + ' disponibles' : 'Agotado' }}</span>
+              </span>
+            </a>
+            <button type="button" class="rep-borrar" [attr.aria-label]="'Eliminar ' + postre.nombre" (click)="confirmarBorrado(postre)">
+              <ion-icon name="trash"></ion-icon>
+            </button>
+          </article>
+        }
+    </div>
+  </div>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button routerLink="/postres/nuevo" aria-label="Nuevo postre">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

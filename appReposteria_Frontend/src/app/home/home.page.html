@@ -1,0 +1,84 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>ROJI Repostería Casera</ion-title>
+    <img slot="end" src="assets/ilustraciones/cupcake.svg" alt="" width="40" height="40" style="margin-right: 12px" />
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="rep-pagina">
+    <section class="rep-portada">
+      <div>
+        <h1>Un postre para cada antojo</h1>
+        <p>Pasteles, galletas y más, listos para tu próximo pedido.</p>
+        <a class="rep-boton" routerLink="/pedidos/nuevo">Hacer un pedido</a>
+      </div>
+      <img src="assets/ilustraciones/pastel.svg" alt="" />
+    </section>
+
+    @if (error(); as mensaje) {
+      <div class="app-state">
+        <p>{{ mensaje }}</p>
+        <ion-button (click)="cargar()">Reintentar</ion-button>
+      </div>
+    } @else if (cargando() && postres().length === 0) {
+      <div class="app-state"><ion-spinner></ion-spinner></div>
+    } @else {
+      <a class="rep-pendientes" routerLink="/pedidos">
+        <b>{{ pendientes() }}</b>
+        <span>{{ pendientes() === 1 ? 'pedido por entregar' : 'pedidos por entregar' }}</span>
+        <em>Ver pedidos</em>
+      </a>
+
+      <div class="rep-pendientes">
+        <b>$ {{ vendido() | number: '1.2-2' }}</b>
+        <span>vendidos en pedidos entregados</span>
+      </div>
+
+      <h2 class="rep-titulo">Categorías</h2>
+      <div class="rep-fila">
+        @for (postre of categorias(); track postre.categoria) {
+          <button type="button" class="rep-categoria" (click)="verCategoria(postre.categoria)">
+            <app-postre-foto [codigo]="postre.codigo" [nombre]="postre.nombre" [categoria]="postre.categoria" />
+            <span>{{ postre.categoria }}</span>
+          </button>
+        }
+      </div>
+
+      @if (avisos().length > 0) {
+        <h2 class="rep-titulo">Promociones y avisos</h2>
+        <div class="rep-fila">
+          @for (aviso of avisos(); track aviso.id) {
+            <a class="rep-aviso" routerLink="/avisos">
+              <strong>{{ aviso.titulo }}</strong>
+              <span>{{ aviso.texto }}</span>
+            </a>
+          }
+        </div>
+      }
+
+      <div class="rep-encabezado">
+        <h2 class="rep-titulo">Disponibles hoy</h2>
+        <button type="button" (click)="verCategoria('')">Ver todos</button>
+      </div>
+      <div class="rep-catalogo">
+        @for (postre of disponibles(); track postre.id) {
+          <article class="rep-postre" [class.agotado]="postre.stock === 0">
+            <a [routerLink]="['/postres', postre.id, 'editar']">
+              <app-postre-foto [codigo]="postre.codigo" [nombre]="postre.nombre" [categoria]="postre.categoria" />
+              <span class="rep-postre-texto">
+                <small>{{ postre.categoria }}</small>
+                <strong>{{ postre.nombre }}</strong>
+                <b>$ {{ postre.precio | number: '1.2-2' }}</b>
+                <span class="rep-stock">{{ postre.stock > 0 ? postre.stock + ' disponibles' : 'Agotado' }}</span>
+              </span>
+            </a>
+          </article>
+        }
+      </div>
+    }
+  </div>
+</ion-content>

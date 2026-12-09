@@ -1,0 +1,504 @@
+/* Estilos de Ionic */
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+@import "@ionic/angular/css/palettes/dark.system.css";
+
+/* Encabezado y menú */
+ion-header ion-toolbar {
+  --background: var(--app-accent);
+  --color: var(--app-on-accent);
+  --border-width: 0;
+}
+ion-header ion-back-button,
+ion-header ion-menu-button,
+ion-header ion-button {
+  --color: var(--app-on-accent);
+}
+ion-title {
+  font-size: var(--app-font-size-title);
+  font-weight: 600;
+}
+ion-header,
+ion-footer {
+  box-shadow: none;
+}
+ion-list.app-menu {
+  background: transparent;
+  padding: var(--app-space-2);
+}
+ion-list.app-menu ion-item {
+  --background: transparent;
+  --border-radius: var(--app-radius-field);
+  margin-bottom: var(--app-space-1);
+}
+ion-list.app-menu ion-item.activo {
+  --background: var(--app-accent-soft);
+  --color: var(--app-accent-text);
+  font-weight: 600;
+}
+
+/* Pie con la paginación */
+ion-footer ion-toolbar {
+  --background: var(--app-surface);
+  --color: var(--app-text);
+  --border-color: var(--app-border);
+  --border-width: 1px 0 0 0;
+}
+ion-footer ion-title {
+  font-size: var(--app-font-size-small);
+  font-weight: 500;
+}
+ion-footer ion-button.button-disabled {
+  --color: var(--app-text-disabled);
+  opacity: 1;
+}
+
+/* Botones */
+ion-button {
+  --border-radius: var(--app-radius-pill);
+  --box-shadow: none;
+  text-transform: none;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+ion-content ion-button:not([fill]) {
+  --background: var(--app-accent);
+  --background-hover: var(--app-accent-strong);
+  --background-focused: var(--app-accent-strong);
+  --background-activated: var(--app-accent-strong);
+  --color: var(--app-on-accent);
+}
+ion-fab-button {
+  --background: var(--app-accent);
+  --background-activated: var(--app-accent-strong);
+  --color: var(--app-on-accent);
+}
+
+/* Contenido */
+.app-container {
+  max-width: var(--app-content-max-width);
+  margin: 0 auto;
+  padding: var(--app-space-3);
+  padding-bottom: 88px; /* espacio para el botón flotante */
+}
+ion-list.app-list {
+  background: transparent;
+  padding: 0;
+}
+ion-item.app-card {
+  --background: var(--app-surface);
+  --border-radius: var(--app-radius);
+  --padding-start: var(--app-space-3);
+  --inner-padding-end: var(--app-space-2);
+  --inner-border-width: 0;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  box-shadow: var(--app-shadow);
+  margin-bottom: var(--app-space-3);
+}
+ion-item.app-card h2 {
+  font-size: var(--app-font-size);
+  font-weight: 600;
+}
+ion-item.app-card p {
+  color: var(--app-text-muted);
+  font-size: var(--app-font-size-small);
+}
+.app-chip {
+  display: inline-block;
+  margin: var(--app-space-2) var(--app-space-1) 0 0;
+  padding: 2px var(--app-space-2);
+  border-radius: var(--app-radius-pill);
+  background: var(--app-accent-soft);
+  color: var(--app-accent-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Formularios */
+ion-item.app-field {
+  --background: transparent;
+  --padding-start: 0;
+  --inner-padding-end: 0;
+  --inner-border-width: 0;
+  --overflow: visible;
+  overflow: visible;
+  margin-top: var(--app-space-3);
+}
+ion-item.app-field::part(native) {
+  overflow: visible;
+}
+ion-input,
+ion-textarea,
+ion-select {
+  --border-color: var(--app-border);
+  --border-radius: var(--app-radius-field);
+  --highlight-color-focused: var(--app-accent);
+}
+.app-field-error,
+.app-form-error {
+  display: block;
+  margin: var(--app-space-1) 0 0;
+  font-size: var(--app-font-size-small);
+  color: var(--app-danger);
+}
+
+/* Mensajes centrados: cargando, vacío, error */
+.app-state {
+  text-align: center;
+  padding: var(--app-space-4) var(--app-space-3);
+  color: var(--app-text-muted);
+}
+.app-state h2 {
+  margin: 0 0 var(--app-space-2);
+  font-size: var(--app-font-size-title);
+  font-weight: 600;
+  color: var(--app-text);
+}
+
+/* ------------------------------------------------------------------
+ * Diseño de la repostería. Los colores principales vienen de theme/variables.scss.
+ * ------------------------------------------------------------------ */
+:root {
+  --rep-fondo: #fffaf2;
+  --rep-exito: #11694c;
+  --rep-exito-fondo: #dcf3e9;
+  --rep-nav: 64px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --rep-fondo: #17110f;
+    --rep-exito: #7be0ba;
+    --rep-exito-fondo: #123b2d;
+  }
+}
+ion-content {
+  --background: var(--rep-fondo);
+}
+.rep-pagina {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px 16px 96px;
+}
+.rep-pagina button,
+.rep-nav button {
+  font: inherit;
+  cursor: pointer;
+}
+.rep-pagina a {
+  text-decoration: none;
+}
+.rep-titulo {
+  margin: 28px 0 12px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--app-text);
+}
+.rep-encabezado {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.rep-encabezado button {
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--app-accent-text);
+  font-weight: 600;
+}
+
+/* Barra inferior */
+ion-app > ion-router-outlet {
+  bottom: calc(var(--rep-nav) + env(safe-area-inset-bottom));
+}
+.rep-nav {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  height: calc(var(--rep-nav) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 1px solid var(--app-border);
+  background: var(--app-surface);
+}
+.rep-nav button {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  max-width: 130px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--app-text-muted);
+  font-size: 0.75rem;
+}
+.rep-nav ion-icon {
+  font-size: 1.45rem;
+}
+.rep-nav button.activo {
+  color: var(--app-accent-text);
+  font-weight: 700;
+}
+
+/* Portada */
+.rep-portada {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 24px 12px 24px 24px;
+  border-radius: 24px;
+  background: var(--app-accent-soft);
+  color: var(--app-text);
+}
+.rep-portada h1 {
+  margin: 0 0 8px;
+  font-family: 'Segoe Script', cursive;
+  font-size: clamp(1.6rem, 6vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.rep-portada p {
+  max-width: 34ch;
+  margin: 0 0 18px;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.rep-portada img {
+  flex: 0 0 auto;
+  width: clamp(130px, 36%, 250px);
+}
+.rep-boton {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--app-accent);
+  color: var(--app-on-accent);
+  font-weight: 600;
+}
+.rep-pendientes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 12px 18px;
+  border: 1px solid var(--app-border);
+  border-radius: 16px;
+  background: var(--app-surface);
+  color: var(--app-text);
+}
+.rep-pendientes b {
+  color: var(--app-accent-text);
+  font-size: 1.5rem;
+}
+.rep-pendientes em {
+  margin-left: auto;
+  color: var(--app-accent-text);
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* Filas que se deslizan */
+.rep-fila {
+  display: flex;
+  gap: 12px;
+  margin: 0 -16px;
+  padding: 2px 16px 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.rep-categoria {
+  flex: 0 0 84px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--app-text);
+  font-size: 0.85rem;
+}
+.rep-categoria app-postre-foto {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 6px;
+  border-radius: 50%;
+}
+.rep-aviso {
+  display: flex;
+  flex: 0 0 min(270px, 78%);
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: var(--app-accent);
+  color: var(--app-on-accent);
+}
+.rep-aviso span {
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+.rep-filtro {
+  flex: 0 0 auto;
+  padding: 9px 16px;
+  border: 1px solid var(--app-border);
+  border-radius: 999px;
+  background: var(--app-surface);
+  color: var(--app-text);
+  font-size: 0.9rem;
+}
+.rep-filtro.activo {
+  border-color: var(--app-accent);
+  background: var(--app-accent);
+  color: var(--app-on-accent);
+  font-weight: 600;
+}
+ion-searchbar.rep-buscador {
+  --background: var(--app-surface);
+  --border-radius: 14px;
+  --box-shadow: 0 0 0 1px var(--app-border);
+  padding: 2px 1px 14px;
+}
+
+/* Catálogo */
+.rep-catalogo {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+  gap: 14px;
+  margin-top: 8px;
+}
+.rep-postre {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--app-border);
+  border-radius: 20px;
+  background: var(--app-surface);
+}
+.rep-postre a {
+  display: block;
+  color: var(--app-text);
+}
+.rep-postre app-postre-foto {
+  width: 100%;
+  aspect-ratio: 1 / 0.86;
+}
+.rep-postre-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 14px 14px;
+}
+.rep-postre-texto small,
+.rep-stock {
+  color: var(--app-text-muted);
+  font-size: 0.8rem;
+}
+.rep-postre-texto strong {
+  line-height: 1.25;
+}
+.rep-postre-texto b {
+  color: var(--app-accent-text);
+  font-size: 1.1rem;
+}
+.rep-postre.agotado app-postre-foto {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+.rep-postre.agotado .rep-stock {
+  color: var(--app-danger);
+  font-weight: 700;
+}
+.rep-borrar {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--app-surface);
+  color: var(--app-danger);
+  font-size: 1.05rem;
+}
+
+/* Imágenes de los postres */
+app-postre-foto {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--app-accent-soft);
+}
+app-postre-foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+app-postre-foto .dibujo {
+  padding: 8%;
+  object-fit: contain;
+}
+app-postre-foto .foto {
+  object-fit: cover;
+  opacity: 0;
+}
+app-postre-foto .foto.lista {
+  opacity: 1;
+}
+app-postre-foto.rep-miniatura {
+  width: 60px;
+  height: 60px;
+  margin-inline-end: 14px;
+  border-radius: 14px;
+}
+.rep-inicial {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-inline-end: 14px;
+  border-radius: 50%;
+  background: var(--app-accent-soft);
+  color: var(--app-accent-text);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.app-chip.rep-entregado {
+  background: var(--rep-exito-fondo);
+  color: var(--rep-exito);
+}
+/* Las tarjetas aparecen suavemente y se levantan al pasar el mouse */
+.rep-postre {
+  box-shadow: 0 4px 14px rgba(70, 40, 20, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.rep-postre:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(70, 40, 20, 0.16);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rep-postre {
+    animation: rep-aparecer 0.35s ease backwards;
+  }
+}
+@keyframes rep-aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
